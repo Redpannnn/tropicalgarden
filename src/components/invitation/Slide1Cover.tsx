@@ -5,7 +5,9 @@ import { MailOpen } from "lucide-react";
 import { useInvitation } from "@/lib/invitation-store";
 import { useGuestName } from "@/hooks/use-guest-name";
 
-const BG_IMAGE =
+const BG_VIDEO =
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/MEDIA%20TROPICAL%20GARDEN/SLIDE1P2.mp4";
+const BG_POSTER =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/MEDIA%20TROPICAL%20GARDEN/SLIDE-1.jpg";
 
 // Staggered entrance animation (pola sama dengan repo referensi)
@@ -24,11 +26,9 @@ const item = {
 
 /**
  * SLIDE 1 — Cover.
- * Background image 1080x1920 (rasio 9:16) berisi desain lengkap termasuk
- * teks "Kepada Yth. Bapak/Ibu/ Suadara/i". Di bawah teks itu ada area kosong
- * di dalam arch (±55%–87% tinggi gambar) — di sanalah nama tamu di-overlay
- * (posisi % terhadap viewport; dengan object-cover pada layar portrait,
- * posisi vertikal % gambar = posisi % viewport).
+ * Background video 9:16 berisi desain lengkap termasuk teks
+ * "Kepada Yth. Bapak/Ibu/ Saudara/i". Di bawah teks itu ada area kosong
+ * di dalam arch (±55%–87% tinggi layar) — di sanalah nama tamu di-overlay.
  *
  * Tombol "Buka Undangan" → openInvitation(): cover hilang permanen
  * (slide 1 tidak muncul lagi), lanjut ke slide 2 ke bawah.
@@ -39,17 +39,20 @@ export default function Slide1Cover() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-[#27372c]">
-      {/* Background image */}
-      <motion.img
-        src={BG_IMAGE}
-        alt="Cover undangan pernikahan Maestro & Farida"
+      {/* Background video */}
+      <motion.video
+        src={BG_VIDEO}
+        poster={BG_POSTER}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
         initial={{ scale: 1.06, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 h-full w-full object-cover"
-        loading="eager"
-        // @ts-expect-error fetchPriority valid di React 19
-        fetchPriority="high"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        aria-label="Video cover undangan pernikahan"
       />
 
       {/* Prefetch video slide 2 — mulai buffer di background selama cover
